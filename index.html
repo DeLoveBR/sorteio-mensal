@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorteio Mensal por Ciclo — R$ 200</title>
+  
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Sorteio Mensal por Ciclo (R$ 200,00)</h1>
+        <p>6 sorteados por mês • Sem repetição no ciclo • Extra de fechamento excluído do ciclo seguinte</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-secondary" id="btnExportar">Exportar CSV</button>
+        <button class="btn-danger" id="btnResetar">Resetar Tudo</button>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat-card">
+        <span>Ciclo Atual</span>
+        <strong id="statCiclo">1</strong>
+      </div>
+      <div class="stat-card">
+        <span>Total de Funcionários</span>
+        <strong id="statTotal">23</strong>
+      </div>
+      <div class="stat-card">
+        <span>Elegíveis Restantes</span>
+        <strong id="statElegiveis">23</strong>
+      </div>
+      <div class="stat-card">
+        <span>Total Distribuído</span>
+        <strong id="statPremios">R$ 0,00</strong>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Executar Sorteio do Mês</h2>
+        <div class="controls">
+          <div style="flex:1; min-width: 170px;">
+            <label for="mesReferencia">Mês de Referência</label>
+            <input type="month" id="mesReferencia" />
+          </div>
+          <button class="btn-primary" id="btnSortear">Sortear 6 Funcionários</button>
+        </div>
+
+        <div id="ultimoResultado"></div>
+
+        <h2>Elegíveis no Ciclo Atual (<span id="countElegiveis">23</span>)</h2>
+        <div class="pill-list" id="listaElegiveis"></div>
+      </div>
+
+      <div style="display:grid; gap:16px; align-content:start;">
+        <div class="card">
+          <div class="section-header">
+            <h2>Contagem de Sorteios por Pessoa</h2>
+            <div style="min-width: 170px;">
+              <select id="filtroCicloContagem" aria-label="Filtrar contagem por ciclo">
+                <option value="todos">Todos os ciclos (Geral)</option>
+              </select>
+            </div>
+          </div>
+          <p class="muted" style="margin: 0 0 10px;">Atualizada automaticamente a cada sorteio e fechamento de ciclo.</p>
+          <div class="table-wrap" style="max-height: 270px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Funcionário</th>
+                  <th>Vezes Sorteado</th>
+                  <th>Ciclos</th>
+                  <th>Total Recebido</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaContagem"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Histórico Detalhado por Mês</h2>
+          <div class="table-wrap" style="max-height: 270px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mês</th>
+                  <th>Ciclo</th>
+                  <th>Funcionário</th>
+                  <th>Prêmio</th>
+                  <th>Tipo</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaHistorico"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <script src="js/script.js" defer></script>
+</body>
+</html>
